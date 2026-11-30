@@ -1,0 +1,39 @@
+# Gradle and Kotlin Build
+.gradle/
+build/
+**/build/
+.kotlin/
+kotlin-js-store/
+
+# JetBrains / Android Studio
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+local.properties
+
+# Visual Studio Code
+.vscode/
+
+# OS Artifacts
+.DS_Store
+Thumbs.db
+ehthumbs.db
+[Dd]esktop.ini
+
+# Logs
+*.log
+
+# Secrets, Certificates & Keys
+*.env
+*.env.*
+*.key
+*.keystore
+*.jks
+*.p12
+*.pem
+id_rsa*
+secrets.*
+credentials.*
+
