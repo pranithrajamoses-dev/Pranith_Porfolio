@@ -9,7 +9,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -22,12 +22,16 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.input.pointer.PointerIcon
+import androidx.compose.ui.input.pointer.pointerHoverIcon
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import model.PortfolioData
 import theme.BgBase
-import theme.BgElevated
 import theme.BgSurface
 import theme.BorderActive
 import theme.BorderSubtle
@@ -54,14 +58,24 @@ fun Navbar(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = Spacing.lg, vertical = Spacing.sm),
+                .padding(
+                    horizontal = if (isCompact) Spacing.md else Spacing.lg,
+                    vertical = Spacing.sm
+                ),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
             // Brand / Monogram
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier.clickable { onNavigateToSection("hero") }
+                modifier = Modifier
+                    .clip(RoundedCornerShape(Corners.button))
+                    .pointerHoverIcon(PointerIcon.Hand)
+                    .clickable(
+                        role = Role.Button,
+                        onClickLabel = "Scroll to top"
+                    ) { onNavigateToSection("hero") }
+                    .padding(end = Spacing.xs)
             ) {
                 MonogramBadge(size = 38.dp)
                 Spacer(modifier = Modifier.width(Spacing.sm))
@@ -69,7 +83,7 @@ fun Navbar(
                     Text(
                         text = "Pranith Raja Moses",
                         color = TextPrimary,
-                        fontSize = 15.sp,
+                        fontSize = if (isCompact) 14.sp else 15.sp,
                         fontWeight = FontWeight.Bold
                     )
                     Text(
@@ -94,7 +108,11 @@ fun Navbar(
                             fontWeight = FontWeight.Medium,
                             modifier = Modifier
                                 .clip(RoundedCornerShape(Corners.badge))
-                                .clickable { onNavigateToSection(item.targetSection) }
+                                .pointerHoverIcon(PointerIcon.Hand)
+                                .clickable(
+                                    role = Role.Button,
+                                    onClickLabel = "Navigate to ${item.title}"
+                                ) { onNavigateToSection(item.targetSection) }
                                 .padding(horizontal = Spacing.xs, vertical = Spacing.xxs)
                         )
                     }
@@ -103,7 +121,11 @@ fun Navbar(
                         modifier = Modifier
                             .clip(RoundedCornerShape(Corners.button))
                             .background(BrandPrimary)
-                            .clickable { onNavigateToSection("contact") }
+                            .pointerHoverIcon(PointerIcon.Hand)
+                            .clickable(
+                                role = Role.Button,
+                                onClickLabel = "Navigate to Contact section"
+                            ) { onNavigateToSection("contact") }
                             .padding(horizontal = Spacing.md, vertical = Spacing.xs)
                     ) {
                         Text(
@@ -115,13 +137,19 @@ fun Navbar(
                     }
                 }
             } else {
-                // Compact / Mobile Menu Button
+                // Compact / Mobile Menu Button (>= 48dp touch height)
                 Box(
+                    contentAlignment = Alignment.Center,
                     modifier = Modifier
+                        .heightIn(min = 48.dp)
                         .clip(RoundedCornerShape(Corners.button))
                         .background(BgSurface)
                         .border(1.dp, BorderActive, RoundedCornerShape(Corners.button))
-                        .clickable { mobileMenuOpen = !mobileMenuOpen }
+                        .pointerHoverIcon(PointerIcon.Hand)
+                        .semantics {
+                            contentDescription = if (mobileMenuOpen) "Close navigation menu" else "Open navigation menu"
+                        }
+                        .clickable(role = Role.Button) { mobileMenuOpen = !mobileMenuOpen }
                         .padding(horizontal = Spacing.md, vertical = Spacing.xs)
                 ) {
                     Text(
@@ -141,22 +169,32 @@ fun Navbar(
                     .fillMaxWidth()
                     .background(BgSurface)
                     .border(1.dp, BorderSubtle)
-                    .padding(Spacing.md)
+                    .padding(horizontal = Spacing.md, vertical = Spacing.xs)
             ) {
                 PortfolioData.navItems.forEach { item ->
-                    Text(
-                        text = item.title,
-                        color = TextPrimary,
-                        fontSize = 15.sp,
-                        fontWeight = FontWeight.Medium,
+                    Box(
+                        contentAlignment = Alignment.CenterStart,
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clickable {
+                            .heightIn(min = 48.dp)
+                            .clip(RoundedCornerShape(Corners.badge))
+                            .pointerHoverIcon(PointerIcon.Hand)
+                            .clickable(
+                                role = Role.Button,
+                                onClickLabel = "Navigate to ${item.title}"
+                            ) {
                                 mobileMenuOpen = false
                                 onNavigateToSection(item.targetSection)
                             }
-                            .padding(vertical = Spacing.sm)
-                    )
+                            .padding(horizontal = Spacing.xs, vertical = Spacing.sm)
+                    ) {
+                        Text(
+                            text = item.title,
+                            color = TextPrimary,
+                            fontSize = 15.sp,
+                            fontWeight = FontWeight.Medium
+                        )
+                    }
                 }
             }
         }

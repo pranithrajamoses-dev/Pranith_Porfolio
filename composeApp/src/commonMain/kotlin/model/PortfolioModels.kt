@@ -50,7 +50,7 @@ object PortfolioData {
         MetricBadgeData("UDP Communication", "<100ms Latency", isHighlighted = true),
         MetricBadgeData("Arresting Gear Systems", "RSAF Telemetry", isHighlighted = false),
         MetricBadgeData("Field Hardware Links", "Fiber & RF Links", isHighlighted = false),
-        MetricBadgeData("Academic Merit", "79.5% Distinction", isHighlighted = false)
+        MetricBadgeData("Academic Score", "79.50% (B.E. ECE)", isHighlighted = false)
     )
 
     val projects = listOf(
@@ -105,7 +105,7 @@ object PortfolioData {
             highlights = listOf(
                 "Implemented modular Clean Architecture with MVVM pattern and reactive StateFlow state pipelines.",
                 "Automated attendance recording, leave management, and workforce request approval workflows.",
-                "Integrated asynchronous RESTful communications using Retrofit, OkHttp, and token validation."
+                "Integrated asynchronous RESTful communications using Retrofit and OkHttp."
             ),
             techChips = listOf("Kotlin", "Clean Architecture", "MVVM", "Retrofit", "Coroutines Flow", "Unit Testing")
         ),

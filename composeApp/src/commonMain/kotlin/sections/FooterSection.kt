@@ -4,7 +4,8 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -14,6 +15,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import theme.BgBase
@@ -23,6 +25,7 @@ import theme.Spacing
 import theme.TextMuted
 import theme.TextSecondary
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun FooterSection(
     modifier: Modifier = Modifier
@@ -35,9 +38,9 @@ fun FooterSection(
             .padding(vertical = Spacing.xxl, horizontal = Spacing.lg),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Row(
+        FlowRow(
             horizontalArrangement = Arrangement.Center,
-            verticalAlignment = Alignment.CenterVertically
+            verticalArrangement = Arrangement.spacedBy(Spacing.xxs)
         ) {
             Text(
                 text = "© 2026 Pranith Raja Moses",
@@ -62,7 +65,8 @@ fun FooterSection(
         Text(
             text = "Deployed to GitHub Pages via automated GitHub Actions CI/CD pipeline",
             color = TextMuted,
-            fontSize = 12.sp
+            fontSize = 12.sp,
+            textAlign = TextAlign.Center
         )
     }
 }

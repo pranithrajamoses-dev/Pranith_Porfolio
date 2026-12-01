@@ -29,7 +29,6 @@ import components.SectionHeader
 import components.TechChip
 import model.ExperienceItem
 import model.PortfolioData
-import theme.BgElevated
 import theme.BgSurface
 import theme.BorderActive
 import theme.BorderSubtle
@@ -49,7 +48,7 @@ fun ExperienceSection(
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .padding(vertical = Spacing.xxl)
+            .padding(vertical = if (isCompact) Spacing.xl else Spacing.xxl)
     ) {
         SectionHeader(
             eyebrow = "Career Trajectory",
@@ -91,14 +90,14 @@ private fun ExperienceCard(
                 if (isLatest) BorderActive else BorderSubtle,
                 RoundedCornerShape(Corners.card)
             )
-            .padding(Spacing.xl)
+            .padding(if (isCompact) Spacing.md else Spacing.xl)
     ) {
         Column {
-            // Header: Company & Tenure
-            Row(
+            // Header: Company & Tenure (wraps cleanly on compact mobile)
+            FlowRow(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
+                verticalArrangement = Arrangement.spacedBy(Spacing.xs)
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Box(
@@ -128,9 +127,9 @@ private fun ExperienceCard(
             Spacer(modifier = Modifier.height(Spacing.xs))
 
             // Role & Location
-            Row(
+            FlowRow(
                 horizontalArrangement = Arrangement.spacedBy(Spacing.sm),
-                verticalAlignment = Alignment.CenterVertically
+                verticalArrangement = Arrangement.spacedBy(Spacing.xxs)
             ) {
                 Text(
                     text = experience.role,

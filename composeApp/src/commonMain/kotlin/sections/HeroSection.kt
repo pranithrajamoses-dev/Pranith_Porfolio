@@ -12,14 +12,19 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.input.pointer.PointerIcon
+import androidx.compose.ui.input.pointer.pointerHoverIcon
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -33,7 +38,6 @@ import theme.BorderSubtle
 import theme.BrandPrimary
 import theme.Corners
 import theme.Spacing
-import theme.TextMuted
 import theme.TextPrimary
 import theme.TextSecondary
 
@@ -48,7 +52,7 @@ fun HeroSection(
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .padding(vertical = Spacing.xxl)
+            .padding(vertical = if (isCompact) Spacing.xl else Spacing.xxl)
     ) {
         // Location & Availability Pill
         Row(
@@ -76,7 +80,8 @@ fun HeroSection(
             color = TextPrimary,
             fontSize = if (isCompact) 32.sp else 44.sp,
             fontWeight = FontWeight.Bold,
-            lineHeight = if (isCompact) 38.sp else 50.sp
+            lineHeight = if (isCompact) 38.sp else 50.sp,
+            modifier = Modifier.semantics { heading() }
         )
 
         Spacer(modifier = Modifier.height(Spacing.xs))
@@ -103,17 +108,23 @@ fun HeroSection(
 
         Spacer(modifier = Modifier.height(Spacing.xl))
 
-        // CTA Buttons
+        // CTA Buttons (>= 48dp touch height)
         FlowRow(
             horizontalArrangement = Arrangement.spacedBy(Spacing.md),
             verticalArrangement = Arrangement.spacedBy(Spacing.sm)
         ) {
             // View Projects
             Box(
+                contentAlignment = Alignment.Center,
                 modifier = Modifier
+                    .heightIn(min = 48.dp)
                     .clip(RoundedCornerShape(Corners.button))
                     .background(BrandPrimary)
-                    .clickable { onNavigateToSection("projects") }
+                    .pointerHoverIcon(PointerIcon.Hand)
+                    .clickable(
+                        role = Role.Button,
+                        onClickLabel = "Scroll to Featured Projects"
+                    ) { onNavigateToSection("projects") }
                     .padding(horizontal = Spacing.lg, vertical = Spacing.sm)
             ) {
                 Text(
@@ -126,11 +137,17 @@ fun HeroSection(
 
             // Download Resume
             Box(
+                contentAlignment = Alignment.Center,
                 modifier = Modifier
+                    .heightIn(min = 48.dp)
                     .clip(RoundedCornerShape(Corners.button))
                     .background(BgSurface)
                     .border(1.dp, BorderActive, RoundedCornerShape(Corners.button))
-                    .clickable { onDownloadResume() }
+                    .pointerHoverIcon(PointerIcon.Hand)
+                    .clickable(
+                        role = Role.Button,
+                        onClickLabel = "Download Resume PDF"
+                    ) { onDownloadResume() }
                     .padding(horizontal = Spacing.lg, vertical = Spacing.sm)
             ) {
                 Text(
@@ -143,11 +160,17 @@ fun HeroSection(
 
             // Contact Me
             Box(
+                contentAlignment = Alignment.Center,
                 modifier = Modifier
+                    .heightIn(min = 48.dp)
                     .clip(RoundedCornerShape(Corners.button))
                     .background(BgSurface)
                     .border(1.dp, BorderSubtle, RoundedCornerShape(Corners.button))
-                    .clickable { onNavigateToSection("contact") }
+                    .pointerHoverIcon(PointerIcon.Hand)
+                    .clickable(
+                        role = Role.Button,
+                        onClickLabel = "Scroll to Contact section"
+                    ) { onNavigateToSection("contact") }
                     .padding(horizontal = Spacing.lg, vertical = Spacing.sm)
             ) {
                 Text(

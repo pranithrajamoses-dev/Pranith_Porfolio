@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://pranithrajamoses-dev.github.io/Pranith_Porfolio/sitemap.xml

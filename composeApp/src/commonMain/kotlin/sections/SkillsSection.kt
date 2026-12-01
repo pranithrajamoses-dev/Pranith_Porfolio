@@ -4,6 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -24,14 +25,11 @@ import components.SectionHeader
 import components.TechChip
 import model.PortfolioData
 import model.SkillCategory
-import theme.BgElevated
 import theme.BgSurface
 import theme.BorderSubtle
-import theme.BrandPrimary
 import theme.Corners
 import theme.Spacing
 import theme.TextPrimary
-import theme.TextSecondary
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -42,7 +40,7 @@ fun SkillsSection(
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .padding(vertical = Spacing.xxl)
+            .padding(vertical = if (isCompact) Spacing.xl else Spacing.xxl)
     ) {
         SectionHeader(
             eyebrow = "Technical Competencies",
@@ -52,16 +50,30 @@ fun SkillsSection(
 
         Spacer(modifier = Modifier.height(Spacing.xl))
 
-        FlowRow(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(Spacing.md),
-            verticalArrangement = Arrangement.spacedBy(Spacing.md)
-        ) {
-            PortfolioData.skillCategories.forEach { category ->
-                SkillCard(
-                    category = category,
-                    modifier = Modifier.width(if (isCompact) 340.dp else 360.dp)
-                )
+        BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
+            val columns = when {
+                maxWidth >= 960.dp -> 3
+                maxWidth >= 620.dp -> 2
+                else -> 1
+            }
+            val totalGap = Spacing.md * (columns - 1)
+            val cardWidth = (maxWidth - totalGap) / columns
+
+            FlowRow(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(Spacing.md),
+                verticalArrangement = Arrangement.spacedBy(Spacing.md)
+            ) {
+                PortfolioData.skillCategories.forEach { category ->
+                    SkillCard(
+                        category = category,
+                        modifier = if (columns == 1) {
+                            Modifier.fillMaxWidth()
+                        } else {
+                            Modifier.width(cardWidth)
+                        }
+                    )
+                }
             }
         }
     }

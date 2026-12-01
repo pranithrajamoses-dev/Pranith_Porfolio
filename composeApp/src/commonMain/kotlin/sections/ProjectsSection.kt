@@ -16,7 +16,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontFamily
@@ -29,17 +28,14 @@ import model.PortfolioData
 import model.ProjectItem
 import theme.BgElevated
 import theme.BgSurface
-import theme.BorderActive
 import theme.BorderSubtle
 import theme.BrandPrimary
 import theme.BrandSecondary
 import theme.Corners
 import theme.Spacing
-import theme.TextMuted
 import theme.TextPrimary
 import theme.TextSecondary
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun ProjectsSection(
     modifier: Modifier = Modifier,
@@ -48,7 +44,7 @@ fun ProjectsSection(
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .padding(vertical = Spacing.xxl)
+            .padding(vertical = if (isCompact) Spacing.xl else Spacing.xxl)
     ) {
         SectionHeader(
             eyebrow = "Selected Works",
@@ -84,14 +80,14 @@ private fun ProjectCard(
             .clip(RoundedCornerShape(Corners.card))
             .background(BgSurface)
             .border(1.dp, BorderSubtle, RoundedCornerShape(Corners.card))
-            .padding(Spacing.xl)
+            .padding(if (isCompact) Spacing.md else Spacing.xl)
     ) {
         Column {
-            // Top Bar: Category on left, Metric tag on right
-            Row(
+            // Top Bar: Category on left, Metric tag on right (wraps cleanly on compact screens)
+            FlowRow(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
+                verticalArrangement = Arrangement.spacedBy(Spacing.xs)
             ) {
                 Box(
                     modifier = Modifier

@@ -9,9 +9,14 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.mutableStateMapOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInParent
 import androidx.compose.ui.unit.dp
 import components.Navbar
 import kotlinx.coroutines.launch
@@ -24,10 +29,16 @@ import sections.SkillsSection
 import theme.BgBase
 import theme.PortfolioTheme
 import theme.Spacing
+import util.onAppFirstFrameReady
 import util.openUrl
+import kotlin.math.roundToInt
 
 @Composable
 fun App() {
+    LaunchedEffect(Unit) {
+        onAppFirstFrameReady()
+    }
+
     PortfolioTheme {
         BoxWithConstraints(
             modifier = Modifier
@@ -37,26 +48,24 @@ fun App() {
             val isCompact = maxWidth < 768.dp
             val scrollState = rememberScrollState()
             val coroutineScope = rememberCoroutineScope()
+            val sectionOffsets = remember { mutableStateMapOf<String, Int>() }
+
+            fun scrollTo(section: String) {
+                coroutineScope.launch {
+                    val target = when (section) {
+                        "hero", "about" -> 0
+                        else -> sectionOffsets[section] ?: 0
+                    }
+                    scrollState.animateScrollTo(target)
+                }
+            }
 
             Column(
                 modifier = Modifier.fillMaxSize()
             ) {
                 // Fixed/Sticky Top Navigation
                 Navbar(
-                    onNavigateToSection = { section ->
-                        coroutineScope.launch {
-                            val targetOffset = when (section) {
-                                "hero", "about" -> 0
-                                "skills" -> 700
-                                "experience" -> 1500
-                                "projects" -> 2400
-                                "resume" -> 3500
-                                "contact" -> 4000
-                                else -> 0
-                            }
-                            scrollState.animateScrollTo(targetOffset)
-                        }
-                    },
+                    onNavigateToSection = ::scrollTo,
                     isCompact = isCompact
                 )
 
@@ -76,31 +85,35 @@ fun App() {
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
                         HeroSection(
-                            onNavigateToSection = { section ->
-                                coroutineScope.launch {
-                                    val targetOffset = when (section) {
-                                        "projects" -> 2400
-                                        "contact" -> 4000
-                                        else -> 0
-                                    }
-                                    scrollState.animateScrollTo(targetOffset)
-                                }
-                            },
+                            onNavigateToSection = ::scrollTo,
                             onDownloadResume = {
                                 openUrl("./Pranith-Android-Engineer-Resume.pdf")
+                            },
+                            modifier = Modifier.onGloballyPositioned {
+                                sectionOffsets["hero"] = it.positionInParent().y.roundToInt()
+                                sectionOffsets["about"] = it.positionInParent().y.roundToInt()
                             },
                             isCompact = isCompact
                         )
 
                         SkillsSection(
+                            modifier = Modifier.onGloballyPositioned {
+                                sectionOffsets["skills"] = it.positionInParent().y.roundToInt()
+                            },
                             isCompact = isCompact
                         )
 
                         ExperienceSection(
+                            modifier = Modifier.onGloballyPositioned {
+                                sectionOffsets["experience"] = it.positionInParent().y.roundToInt()
+                            },
                             isCompact = isCompact
                         )
 
                         ProjectsSection(
+                            modifier = Modifier.onGloballyPositioned {
+                                sectionOffsets["projects"] = it.positionInParent().y.roundToInt()
+                            },
                             isCompact = isCompact
                         )
 
@@ -110,6 +123,16 @@ fun App() {
                             },
                             onOpenUrl = { url ->
                                 openUrl(url)
+                            },
+                            onResumePositioned = { mod ->
+                                mod.onGloballyPositioned {
+                                    sectionOffsets["resume"] = it.positionInParent().y.roundToInt()
+                                }
+                            },
+                            onContactPositioned = { mod ->
+                                mod.onGloballyPositioned {
+                                    sectionOffsets["contact"] = it.positionInParent().y.roundToInt()
+                                }
                             },
                             isCompact = isCompact
                         )

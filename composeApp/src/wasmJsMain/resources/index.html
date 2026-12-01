@@ -2,19 +2,22 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Pranith Raja Moses | Android Software Engineer & Systems Architect</title>
-    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pranith Raja Moses | Android Software Engineer &amp; Systems Architect</title>
+
     <!-- SEO & Metadata -->
-    <meta name="description" content="Portfolio of Pranith Raja Moses, Senior Android Software Engineer specializing in Kotlin, Java, real-time UDP/TCP systems, hardware telemetry, and low-latency architecture.">
-    <meta name="keywords" content="Pranith Raja Moses, Android Engineer, Kotlin Multiplatform, Compose Multiplatform, Real-Time Systems, UDP, Telemetry, RSAF, Android Developer">
+    <meta name="description" content="Portfolio of Pranith Raja Moses, Android Software Engineer specializing in Kotlin, Java, real-time UDP/TCP systems, hardware telemetry, and low-latency architecture.">
+    <meta name="keywords" content="Pranith Raja Moses, Android Software Engineer, Kotlin, Java, Jetpack Compose, Kotlin Multiplatform, Compose Multiplatform, Real-Time Systems, UDP, Telemetry, Riyadh">
     <meta name="author" content="Pranith Raja Moses">
+    <meta name="robots" content="index, follow">
     <meta name="theme-color" content="#0A0E17">
+    <link rel="canonical" href="https://pranithrajamoses-dev.github.io/Pranith_Porfolio/">
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg">
 
     <!-- Open Graph / Social Cards -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Pranith Raja Moses | Android Software Engineer & Systems Architect">
-    <meta property="og:description" content="Android Software Engineer specializing in Kotlin, Jetpack Compose, real-time networking (<100ms UDP telemetry), and mission-critical systems.">
+    <meta property="og:title" content="Pranith Raja Moses | Android Software Engineer &amp; Systems Architect">
+    <meta property="og:description" content="Android Software Engineer specializing in Kotlin, Jetpack Compose, real-time networking (&lt;100ms UDP telemetry), and mission-critical systems.">
     <meta property="og:url" content="https://pranithrajamoses-dev.github.io/Pranith_Porfolio/">
 
     <!-- Twitter Card -->
@@ -40,13 +43,14 @@
       "knowsAbout": [
         "Android Development",
         "Kotlin",
+        "Java",
         "Jetpack Compose",
         "Real-Time Telemetry",
         "UDP Socket Programming",
         "Kotlin Multiplatform",
         "Low-Latency Systems"
       ],
-      "email": "pranithrajamoses@gmail.com",
+      "email": "mailto:pranithrajamoses@gmail.com",
       "url": "https://pranithrajamoses-dev.github.io/Pranith_Porfolio/",
       "sameAs": [
         "https://github.com/pranithrajamoses-dev"
@@ -89,7 +93,7 @@
             justify-content: center;
             align-items: center;
             z-index: 9999;
-            transition: opacity 0.4s ease-out;
+            transition: opacity 0.35s ease-out;
         }
         .monogram-badge {
             width: 56px;
@@ -126,93 +130,177 @@
         }
         .loading-subtitle {
             font-size: 12px;
-            color: #64748B;
+            color: #94A3B8;
             margin-top: 6px;
             font-family: ui-monospace, "JetBrains Mono", monospace;
         }
         #wasmgc-fallback {
             display: none;
-            max-width: 680px;
-            margin: 40px auto;
+            max-width: 720px;
+            margin: 32px auto;
             padding: 32px;
             background: #111827;
             border: 1px solid #1E293B;
             border-radius: 16px;
-            text-align: center;
+            text-align: left;
+            line-height: 1.6;
         }
         #wasmgc-fallback h1 {
             color: #F8FAFC;
-            font-size: 24px;
-            margin-bottom: 12px;
+            font-size: 26px;
+            margin-bottom: 6px;
         }
-        #wasmgc-fallback p {
-            color: #94A3B8;
-            font-size: 15px;
-            line-height: 1.6;
-            margin-bottom: 20px;
+        #wasmgc-fallback h2 {
+            color: #06B6D4;
+            font-size: 16px;
+            margin: 18px 0 8px 0;
+        }
+        #wasmgc-fallback p, #wasmgc-fallback li {
+            color: #CBD5E1;
+            font-size: 14px;
+        }
+        #wasmgc-fallback ul {
+            padding-left: 20px;
+            margin-bottom: 12px;
         }
         .fallback-btn {
             display: inline-block;
             background: #06B6D4;
             color: #0A0E17;
             font-weight: 600;
-            padding: 10px 20px;
+            padding: 10px 18px;
             border-radius: 8px;
             text-decoration: none;
-            margin: 6px;
+            margin: 6px 8px 6px 0;
+        }
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
         }
     </style>
 </head>
 <body>
-    <div id="loading-screen">
+    <div id="loading-screen" role="status" aria-live="polite">
         <div class="monogram-badge">PRM</div>
         <div class="spinner"></div>
         <div class="loading-title">Pranith Raja Moses</div>
-        <div class="loading-subtitle">Initializing WebAssembly Runtime...</div>
+        <div class="loading-subtitle">Initializing WebAssembly Portfolio...</div>
     </div>
 
-    <canvas id="ComposeTarget"></canvas>
+    <canvas id="ComposeTarget" aria-label="Pranith Raja Moses Portfolio Application"></canvas>
 
+    <!-- Accessible Semantic HTML Outline for Screen Readers & Crawlers -->
+    <main id="semantic-outline" class="sr-only">
+        <h1>Pranith Raja Moses</h1>
+        <p>Android Software Engineer | Kotlin &amp; Java | Real-Time Systems — Riyadh, Saudi Arabia</p>
+        <p>Engineering high-reliability native Android applications, sub-100ms UDP socket telemetry, and mission-critical hardware interfaces for defense flight line operations at AVC Defense.</p>
+        <section aria-label="Skills">
+            <h2>Technical Competencies</h2>
+            <p>Kotlin, Java, C#, Python, SQL, C++, Android SDK, Jetpack Compose, Clean Architecture, MVVM, Kotlin Coroutines, StateFlow, WorkManager, RESTful APIs, Retrofit, OkHttp, TCP/IP, UDP Sockets, Live Video Streaming, NVR Integration, Room Database, SQLite, JUnit, Espresso, Mockito, Git, Gradle, GitHub Actions, Qt Creator.</p>
+        </section>
+        <section aria-label="Experience">
+            <h2>Professional Experience</h2>
+            <ul>
+                <li>Software Engineer at AVC Defense (Dec 2024 – Present, Riyadh, Saudi Arabia): Android operational interface and sub-100ms UDP telemetry for RSAF BAK-14/BAK-15 runway arresting gear systems, live video streaming, NVR capture, and fiber/RF workshop diagnostics.</li>
+                <li>Mobile App Developer / Android Developer at Ascending Software (Apr 2022 – Nov 2024, Tamil Nadu, India): Herdex livestock management platform with RFID hardware integration, enterprise HRMS modules, Jetpack Compose, Coroutines, and Room database persistence.</li>
+            </ul>
+        </section>
+        <section aria-label="Projects">
+            <h2>Featured Projects</h2>
+            <ul>
+                <li>RSAF – Arresting Gear Tower Control System (Android, Kotlin, UDP, NVR Streaming)</li>
+                <li>RSAF – Arresting Gear Workshop Monitoring System (Android, Kotlin, Fiber &amp; RF Links, Diagnostics)</li>
+                <li>Herdex – Livestock Management Platform (Android, Kotlin, RFID, Room, WorkManager)</li>
+                <li>Enterprise HRMS Software (Android, Kotlin, Clean Architecture, MVVM, Retrofit)</li>
+                <li>RAST-Cougar – RAST BDS Control Software (C++, Qt Creator, UDP Sockets)</li>
+            </ul>
+        </section>
+        <section aria-label="Education">
+            <h2>Education</h2>
+            <p>Bachelor of Engineering in Electronics and Communication Engineering — Anna University – SCAD CET (2018 – 2022) | 79.50%</p>
+        </section>
+        <section aria-label="Resume and Contact">
+            <h2>Resume &amp; Contact</h2>
+            <a href="./Pranith-Android-Engineer-Resume.pdf">Download Resume (PDF)</a>
+            <a href="mailto:pranithrajamoses@gmail.com">Email: pranithrajamoses@gmail.com</a>
+            <a href="https://github.com/pranithrajamoses-dev">GitHub: github.com/pranithrajamoses-dev</a>
+        </section>
+    </main>
+
+    <!-- Non-WasmGC Browser Fallback -->
     <div id="wasmgc-fallback">
         <h1>Pranith Raja Moses</h1>
-        <p>Android Software Engineer | Kotlin & Java | Real-Time Systems<br>📍 Riyadh, Saudi Arabia</p>
-        <p>This interactive portfolio utilizes modern WebAssembly Garbage Collection (WasmGC). Please view on modern Chrome 119+, Firefox 120+, Safari 18.2+, or Edge.</p>
-        <div>
-            <a class="fallback-btn" href="./Pranith-Android-Engineer-Resume.pdf" target="_blank">Download Resume (PDF)</a>
-            <a class="fallback-btn" style="background:#1E293B;color:#F8FAFC;" href="https://github.com/pranithrajamoses-dev" target="_blank">GitHub Profile</a>
+        <p><strong>Android Software Engineer | Kotlin &amp; Java | Real-Time Systems</strong> • Riyadh, Saudi Arabia</p>
+        <p>Your browser does not currently support WebAssembly Garbage Collection (WasmGC), which powers the interactive Compose Multiplatform view. Below is the verified profile summary and direct links.</p>
+        <h2>Experience &amp; Featured Projects</h2>
+        <ul>
+            <li><strong>AVC Defense (Dec 2024 – Present)</strong>: Software Engineer — RSAF runway arresting gear control &amp; workshop diagnostics (Kotlin, Android SDK, sub-100ms UDP telemetry, NVR live streaming, Fiber &amp; RF links).</li>
+            <li><strong>Ascending Software (Apr 2022 – Nov 2024)</strong>: Android Developer — Herdex RFID livestock platform &amp; Enterprise HRMS (Kotlin, Jetpack Compose, Clean Architecture, Room, WorkManager).</li>
+            <li><strong>RAST-Cougar (Desktop)</strong>: C++ / Qt Creator multimedia &amp; UDP hardware control software.</li>
+        </ul>
+        <h2>Education</h2>
+        <p>B.E. in Electronics and Communication Engineering, Anna University – SCAD CET (2018 – 2022 | 79.50%)</p>
+        <div style="margin-top: 20px;">
+            <a class="fallback-btn" href="./Pranith-Android-Engineer-Resume.pdf" target="_blank" rel="noopener noreferrer">Download Resume (PDF)</a>
+            <a class="fallback-btn" style="background:#1E293B;color:#F8FAFC;" href="https://github.com/pranithrajamoses-dev" target="_blank" rel="noopener noreferrer">GitHub Profile</a>
             <a class="fallback-btn" style="background:#1E293B;color:#F8FAFC;" href="mailto:pranithrajamoses@gmail.com">Contact Email</a>
         </div>
     </div>
 
+    <noscript>
+        <style>
+            #loading-screen, #ComposeTarget { display: none !important; }
+            #wasmgc-fallback { display: block !important; }
+            html, body { overflow: auto !important; }
+        </style>
+    </noscript>
+
     <script>
-        // Check for WebAssembly GC support
+        window.__hidePortfolioLoader = function () {
+            var loader = document.getElementById("loading-screen");
+            if (loader && loader.style.display !== "none") {
+                loader.style.opacity = "0";
+                setTimeout(function () {
+                    loader.style.display = "none";
+                }, 350);
+            }
+        };
+
+        // Probe for WebAssembly Garbage Collection (WasmGC) support
         function supportsWasmGC() {
             try {
                 return (typeof WebAssembly === "object") &&
                        (typeof WebAssembly.validate === "function") &&
-                       WebAssembly.validate(new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0]));
+                       WebAssembly.validate(new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0, 1, 5, 1, 95, 0, 1, 123]));
             } catch (e) {
                 return false;
             }
         }
 
         if (!supportsWasmGC()) {
+            document.documentElement.style.overflow = "auto";
+            document.body.style.overflow = "auto";
             document.getElementById("loading-screen").style.display = "none";
             document.getElementById("ComposeTarget").style.display = "none";
             document.getElementById("wasmgc-fallback").style.display = "block";
-        }
+        } else {
+            var appScript = document.createElement("script");
+            appScript.src = "composeApp.js";
+            appScript.async = false;
+            document.body.appendChild(appScript);
 
-        // Hide loader when Compose renders
-        window.addEventListener("load", function () {
+            // Safety fallback in case Wasm takes unexpectedly long
             setTimeout(function () {
-                var loader = document.getElementById("loading-screen");
-                if (loader) {
-                    loader.style.opacity = "0";
-                    setTimeout(function () { loader.style.display = "none"; }, 400);
-                }
-            }, 600);
-        });
+                window.__hidePortfolioLoader();
+            }, 8000);
+        }
     </script>
-    <script src="composeApp.js"></script>
 </body>
 </html>
