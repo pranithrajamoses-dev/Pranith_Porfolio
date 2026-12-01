@@ -47,7 +47,7 @@ function isWasmGCSupported() {
     try {
         return typeof WebAssembly === "object" &&
                typeof WebAssembly.validate === "function" &&
-               WebAssembly.validate(new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0, 1, 5, 1, 95, 0, 1, 123]));
+               WebAssembly.validate(new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0, 1, 5, 1, 95, 1, 127, 0]));
     } catch (e) {
         return false;
     }
