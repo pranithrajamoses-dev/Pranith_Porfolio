@@ -96,7 +96,7 @@ function isWasmGCSupported() {
 - **Contents**:
   - `index.html`
   - `composeApp.js` (WebAssembly loader script)
-  - `composeApp.wasm` (Compiled bytecode)
-  - `styles.css` & Assets (resume PDF, images)
+  - `<content-hash>.wasm` (two files: compiled application and Skiko graphics library)
+  - Static assets from `resources/` (resume PDF, favicon, robots.txt, sitemap.xml); styles are inlined in `index.html`
 - **MIME Type Compliance**: GitHub Pages natively serves `.wasm` files with `Content-Type: application/wasm`, fulfilling browser WebAssembly security requirements.
 - **SPA Deep Linking**: Add a GitHub Pages `404.html` (copy of `index.html`) to support direct URL anchor handling.

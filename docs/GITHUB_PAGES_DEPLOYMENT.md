@@ -12,8 +12,8 @@ This document defines the automated deployment architecture, GitHub Actions conf
 - **Output Files**:
   - `index.html` (Application host and Wasm loader)
   - `composeApp.js` (WebAssembly glue and runtime bootstrapper)
-  - `composeApp.wasm` (Compiled Kotlin/Wasm bytecode)
-  - `styles.css` & Assets (resume PDF, project screenshots, favicons)
+  - `<content-hash>.wasm` (two files: compiled Kotlin/Wasm application and Skiko graphics library; names change per build)
+  - Static assets (resume PDF, `favicon.svg`, `robots.txt`, `sitemap.xml`); styles are inlined in `index.html`
   - `404.html` (SPA fallback copy of `index.html` for deep links)
 
 ---
@@ -25,7 +25,7 @@ This document defines the automated deployment architecture, GitHub Actions conf
 - GitHub Pages natively serves `.wasm` files with the header `Content-Type: application/wasm`.
 - Verification command:
   ```bash
-  curl -I https://<username>.github.io/<repo>/composeApp.wasm
+  curl -I https://pranithrajamoses-dev.github.io/Pranith_Porfolio/<content-hash>.wasm
   ```
 
 ### B. Base Path and Subpath Resolution
@@ -48,72 +48,17 @@ This document defines the automated deployment architecture, GitHub Actions conf
 
 ---
 
-## 3. GitHub Actions CI/CD Pipeline Blueprint
-File path: `.github/workflows/deploy.yml`
+## 3. GitHub Actions CI/CD Pipeline
+The live workflow is [`.github/workflows/deploy.yml`](../.github/workflows/deploy.yml), which is the single source of truth. It checks out the code, sets up Temurin JDK 21 and Gradle, makes `gradlew` executable, runs `./gradlew wasmJsBrowserDistribution`, copies `index.html` to `404.html`, uploads the `productionExecutable/` folder, and deploys it with `actions/deploy-pages@v4`.
 
-```yaml
-name: Deploy Kotlin/Wasm Portfolio to GitHub Pages
-
-on:
-  push:
-    branches:
-      - main
-  workflow_dispatch:
-
-# Ensure only one deployment runs at a time
-concurrency:
-  group: "pages"
-  cancel-in-progress: false
-
-permissions:
-  contents: read
-  pages: write
-  id-token: write
-
-jobs:
-  build-and-deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout Code
-        uses: actions/checkout@v4
-
-      - name: Set up JDK 21
-        uses: actions/setup-java@v4
-        with:
-          distribution: 'temurin'
-          java-version: '21'
-
-      - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v4
-        with:
-          cache-read-only: false
-
-      - name: Build Kotlin/Wasm Distribution
-        run: ./gradlew wasmJsBrowserDistribution --no-daemon --stacktrace
-
-      - name: Prepare SPA 404 Fallback
-        run: |
-          cp composeApp/build/dist/wasmJs/productionExecutable/index.html composeApp/build/dist/wasmJs/productionExecutable/404.html
-
-      - name: Upload GitHub Pages Artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: composeApp/build/dist/wasmJs/productionExecutable/
-
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
-```
+Operating procedures (deploying, verifying, troubleshooting, rollback) are in [DEPLOYMENT_GUIDE.md](DEPLOYMENT_GUIDE.md).
 
 ---
 
 ## 4. Post-Deployment Verification Checklist
 1. [ ] Deployment completes with green checkmark in GitHub Actions.
 2. [ ] Visit live GitHub Pages URL.
-3. [ ] Confirm HTTP 200 response for `composeApp.wasm`.
+3. [ ] Confirm HTTP 200 (`application/wasm`) for both `.wasm` files.
 4. [ ] Confirm CSS loader displays and fades out upon canvas initialization.
 5. [ ] Confirm all assets (resume PDF, images, fonts) load with HTTP 200.
 6. [ ] Confirm zero console errors.

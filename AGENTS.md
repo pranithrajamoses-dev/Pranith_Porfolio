@@ -33,3 +33,10 @@ In the event of ambiguity, architectural conflict, or browser compatibility cons
 1. Orchestrator halts relevant stream.
 2. Technical findings are documented in `docs/TECHNOLOGY_DECISIONS.md` or `docs/WEB_COMPATIBILITY.md`.
 3. Orchestrator reports options directly to the User for decision.
+
+## 5. Final Project State (2026-12-02)
+The project is **COMPLETED — PRODUCTION DEPLOYED AND HANDED OVER**. Any future work is maintenance: content updates, resume replacement, and dependency upgrades. Follow `docs/PROJECT_HANDOVER.md`. The Prime Directives above still apply.
+- **Implemented structure**: a single `composeApp` module with `commonMain`, `wasmJsMain` and `commonTest`. The optional `jsMain` target was not implemented; non-WasmGC browsers get the static HTML fallback in `composeApp/src/wasmJsMain/resources/index.html`.
+- **Toolchain**: Kotlin 2.1.0, Compose Multiplatform 1.7.1, Gradle 8.11.1 wrapper, JDK 21 (JDK 25 is not supported by Kotlin 2.1.0).
+- **Deployment**: every push to `main` deploys to https://pranithrajamoses-dev.github.io/Pranith_Porfolio/ through `.github/workflows/deploy.yml`.
+- **Key docs**: `README.md`, `docs/PROJECT_HANDOVER.md`, `docs/LOCAL_DEVELOPMENT.md`, `docs/DEPLOYMENT_GUIDE.md`.

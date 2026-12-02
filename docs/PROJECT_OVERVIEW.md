@@ -37,19 +37,20 @@ composeApp/
 ├── src/
 │   ├── commonMain/         # Shared domain models, portfolio content, Theme, Composable UI
 │   │   └── kotlin/
-│   │       ├── data/       # Factual models, project info, work history
-│   │       ├── theme/      # Colors, typography, spacing, shapes, Theme.kt
-│   │       ├── components/ # Reusable UI components (buttons, cards, chips, dialogs)
-│   │       ├── sections/   # Hero, About, Experience, Projects, Skills, Contact
+│   │       ├── model/      # Portfolio content and data models (PortfolioModels.kt)
+│   │       ├── theme/      # Color.kt, Spacing.kt, Theme.kt
+│   │       ├── components/ # Navbar, Badges
+│   │       ├── sections/   # Hero, Experience, Projects, Skills, ResumeContact, Footer
+│   │       ├── util/       # expect declarations (openUrl, onAppFirstFrameReady)
 │   │       └── App.kt      # Main portfolio Composable layout
 │   ├── wasmJsMain/         # Kotlin/Wasm entry point and Skiko Canvas binding
-│   │   ├── kotlin/main.kt  # CanvasBasedWindow("ComposeTarget") { App() }
-│   │   └── resources/      # index.html, styles.css, favicon, resume PDF
-│   ├── jsMain/             # (Optional) Fallback entry point if dual-target is enabled
-│   └── commonTest/         # Unit tests for shared state and formatting
-├── build.gradle.kts
-└── settings.gradle.kts
+│   │   ├── kotlin/         # main.kt (CanvasBasedWindow "ComposeTarget"), util/Platform.wasmJs.kt
+│   │   └── resources/      # index.html, favicon.svg, resume PDF, robots.txt, sitemap.xml
+│   └── commonTest/         # Unit tests for portfolio data
+└── build.gradle.kts
 ```
+
+> Final implementation note: the optional `jsMain` fallback target was not needed. Browsers without WasmGC get a static HTML fallback embedded in `index.html`. Current status and maintenance information are in [PROJECT_HANDOVER.md](PROJECT_HANDOVER.md).
 
 ## 5. Development Lifecycle (Phases 1 - 8)
 1. **Phase 1 – Profile Research and Requirements**: Dissect resume, extract verified data, identify defense/confidential boundaries.
