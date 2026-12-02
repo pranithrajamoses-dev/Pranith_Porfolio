@@ -1,5 +1,7 @@
 # Comprehensive UI/UX Design Specification & Wireframes
 
+> **Superseded (2026-12-02):** this is the v1 dark-theme design. The live site follows [DESIGN_SPECIFICATION_V2.md](DESIGN_SPECIFICATION_V2.md). This file is kept for history only. Some project names below are no longer used on the site.
+
 This document defines the complete visual identity, design tokens, typography, component blueprints, interaction specifications, and multi-viewport wireframes for the **Kotlin Multiplatform Personal Portfolio** of **Pranith Raja Moses**.
 
 ---

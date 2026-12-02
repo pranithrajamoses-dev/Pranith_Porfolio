@@ -10,8 +10,13 @@ This document establishes the verified, factual career repository extracted from
 - **Location**: Riyadh, Saudi Arabia
 - **Primary Contact Email**: `pranithrajamoses@gmail.com`
 - **GitHub Account**: `https://github.com/pranithrajamoses-dev` (Repository: `https://github.com/pranithrajamoses-dev/Pranith_Porfolio`)
-- **LinkedIn Profile**: Awaiting personal profile URL (placeholder ready for direct insertion)
-- **Phone Number Status**: Redacted from public distribution for privacy and security.
+- **LinkedIn Profile**: The owner wants it shown (2026-12-02). Waiting for the profile URL; set `PortfolioData.linkedInUrl` to publish it.
+- **Phone Numbers** (published on the site with the owner's authorization, 2026-12-02):
+  - Saudi Arabia: +966 50 278 7720 (WhatsApp confirmed)
+  - India: +91 93443 06632 (WhatsApp confirmed)
+
+### Website naming policy (owner decision, 2026-12-02)
+The website describes the defense work generically as **"aircraft arresting systems"**. It does not name the customer or the equipment designations used in §4–§5 below, and a unit test enforces this. The resume PDF is a separate document and is not affected. On the website the Ascending Software role is shown as **Android Developer**.
 
 ---
 

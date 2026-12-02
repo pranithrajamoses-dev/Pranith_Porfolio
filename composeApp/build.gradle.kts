@@ -38,3 +38,8 @@ kotlin {
         }
     }
 }
+
+// Bundled Inter font files live in src/commonMain/composeResources/font.
+compose.resources {
+    packageOfResClass = "portfolio.generated.resources"
+}

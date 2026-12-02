@@ -149,3 +149,10 @@ This document serves as the master task board, phase tracker, and governance rec
 
 ## Final Project Status
 **COMPLETED — PRODUCTION DEPLOYED AND HANDED OVER** (2026-12-02). See `docs/PROJECT_HANDOVER.md`.
+
+### Post-handover: Redesign v2
+- **Status**: **DONE** (2026-12-02).
+- **Design review**: `docs/design/DESIGN_SPECIFICATION_V2.md` and a visual mockup; the User approved them, with decisions on WhatsApp, defense naming, backend skills and LinkedIn.
+- **Implementation**: a light theme with bundled Inter; About and Education sections; an experience timeline; project rows with role and highlights; an active-section navbar with a mobile menu; contact with Call and WhatsApp for both numbers; a real resume download; and a dynamic footer year.
+- **Verification**: 6/6 unit tests and a production build on JDK 21. A local browser review at 1440, 1024, 768, 390 and 360 px. Link checks covered the resume download, `wa.me`, GitHub and the clipboard.
+- **Open item**: the LinkedIn profile URL. Once it is provided, set `PortfolioData.linkedInUrl`.

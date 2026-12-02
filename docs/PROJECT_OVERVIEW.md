@@ -38,10 +38,10 @@ composeApp/
 │   ├── commonMain/         # Shared domain models, portfolio content, Theme, Composable UI
 │   │   └── kotlin/
 │   │       ├── model/      # Portfolio content and data models (PortfolioModels.kt)
-│   │       ├── theme/      # Color.kt, Spacing.kt, Theme.kt
-│   │       ├── components/ # Navbar, Badges
-│   │       ├── sections/   # Hero, Experience, Projects, Skills, ResumeContact, Footer
-│   │       ├── util/       # expect declarations (openUrl, onAppFirstFrameReady)
+│   │       ├── theme/      # Color.kt, Type.kt, Spacing.kt, Theme.kt, Fonts.kt
+│   │       ├── components/ # Navbar, Buttons, Icons, Content (tags, headers), Interaction
+│   │       ├── sections/   # Hero, About, Skills, Experience, Projects, Education, Resume, Contact, Footer
+│   │       ├── util/       # expect declarations (openUrl, downloadFile, copyToClipboard, currentYear, ...)
 │   │       └── App.kt      # Main portfolio Composable layout
 │   ├── wasmJsMain/         # Kotlin/Wasm entry point and Skiko Canvas binding
 │   │   ├── kotlin/         # main.kt (CanvasBasedWindow "ComposeTarget"), util/Platform.wasmJs.kt

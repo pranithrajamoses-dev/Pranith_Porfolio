@@ -1,190 +1,148 @@
 package sections
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import components.BulletList
+import components.SectionContainer
 import components.SectionHeader
-import components.TechChip
+import components.TagList
 import model.ExperienceItem
 import model.PortfolioData
-import theme.BgSurface
-import theme.BorderActive
-import theme.BorderSubtle
-import theme.BrandPrimary
-import theme.BrandSecondary
-import theme.Corners
-import theme.Spacing
-import theme.TextMuted
-import theme.TextPrimary
-import theme.TextSecondary
+import theme.AppColors
+import theme.AppTheme
+import theme.WindowSize
 
 @Composable
-fun ExperienceSection(
-    modifier: Modifier = Modifier,
-    isCompact: Boolean = false
-) {
-    Column(
-        modifier = modifier
-            .fillMaxWidth()
-            .padding(vertical = if (isCompact) Spacing.xl else Spacing.xxl)
+fun ExperienceSection(modifier: Modifier = Modifier) {
+    SectionContainer(
+        modifier = modifier,
+        background = AppColors.BackgroundBand,
+        topBorder = true,
+        bottomBorder = true
     ) {
-        SectionHeader(
-            eyebrow = "Career Trajectory",
-            title = "Professional Experience",
-            subtitle = "Track record in architecting high-stakes defense flight-line telemetry and scalable enterprise mobile applications."
-        )
-
-        Spacer(modifier = Modifier.height(Spacing.xl))
-
-        Column(
-            modifier = Modifier.fillMaxWidth(),
-            verticalArrangement = Arrangement.spacedBy(Spacing.lg)
-        ) {
-            PortfolioData.experiences.forEachIndexed { index, exp ->
-                ExperienceCard(
-                    experience = exp,
-                    isLatest = index == 0,
-                    isCompact = isCompact
-                )
-            }
+        SectionHeader(eyebrow = "Experience", title = "Professional experience")
+        Spacer(Modifier.height(48.dp))
+        val items = PortfolioData.experiences
+        items.forEachIndexed { index, item ->
+            ExperienceEntry(item, isLast = index == items.lastIndex)
         }
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun ExperienceCard(
-    experience: ExperienceItem,
-    isLatest: Boolean,
-    isCompact: Boolean
-) {
-    Box(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(Corners.card))
-            .background(BgSurface)
-            .border(
-                1.dp,
-                if (isLatest) BorderActive else BorderSubtle,
-                RoundedCornerShape(Corners.card)
-            )
-            .padding(if (isCompact) Spacing.md else Spacing.xl)
-    ) {
-        Column {
-            // Header: Company & Tenure (wraps cleanly on compact mobile)
-            FlowRow(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalArrangement = Arrangement.spacedBy(Spacing.xs)
+private fun ExperienceEntry(item: ExperienceItem, isLast: Boolean) {
+    val windowSize = AppTheme.windowSize
+    val bottomSpacing = if (isLast) 8.dp else 48.dp
+    if (windowSize == WindowSize.Compact) {
+        Column(Modifier.fillMaxWidth()) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(10.dp)
             ) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Box(
-                        modifier = Modifier
-                            .size(10.dp)
-                            .clip(CircleShape)
-                            .background(if (isLatest) BrandSecondary else BrandPrimary)
-                    )
-                    Spacer(modifier = Modifier.width(Spacing.sm))
-                    Text(
-                        text = experience.company,
-                        color = TextPrimary,
-                        fontSize = if (isCompact) 18.sp else 20.sp,
-                        fontWeight = FontWeight.Bold
-                    )
-                }
-
-                Text(
-                    text = experience.period,
-                    color = if (isLatest) BrandPrimary else TextMuted,
-                    fontSize = 12.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    fontFamily = FontFamily.Monospace
-                )
+                Text(item.period, style = AppTheme.type.strongSmall, color = AppColors.TextPrimary)
+                if (item.isCurrent) CurrentPill()
             }
-
-            Spacer(modifier = Modifier.height(Spacing.xs))
-
-            // Role & Location
-            FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(Spacing.sm),
-                verticalArrangement = Arrangement.spacedBy(Spacing.xxs)
+            Spacer(Modifier.height(16.dp))
+            TimelineBody(item, bottomSpacing, Modifier.fillMaxWidth())
+        }
+    } else {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(40.dp)) {
+            Column(
+                modifier = Modifier
+                    .width(if (windowSize == WindowSize.Expanded) 220.dp else 170.dp)
+                    .padding(top = 2.dp)
             ) {
-                Text(
-                    text = experience.role,
-                    color = BrandPrimary,
-                    fontSize = 14.sp,
-                    fontWeight = FontWeight.SemiBold
-                )
-                Text(
-                    text = "•",
-                    color = TextMuted,
-                    fontSize = 14.sp
-                )
-                Text(
-                    text = experience.location,
-                    color = TextSecondary,
-                    fontSize = 13.sp
-                )
-            }
-
-            Spacer(modifier = Modifier.height(Spacing.md))
-
-            // Bullet points
-            experience.bulletPoints.forEach { point ->
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(vertical = 3.dp)
-                ) {
-                    Text(
-                        text = "—",
-                        color = BrandPrimary,
-                        fontSize = 14.sp,
-                        fontWeight = FontWeight.Bold,
-                        modifier = Modifier.width(18.dp)
-                    )
-                    Text(
-                        text = point,
-                        color = TextSecondary,
-                        fontSize = 14.sp,
-                        lineHeight = 22.sp
-                    )
+                Text(item.period, style = AppTheme.type.strongSmall, color = AppColors.TextPrimary)
+                if (item.isCurrent) {
+                    Spacer(Modifier.height(8.dp))
+                    CurrentPill()
                 }
             }
-
-            Spacer(modifier = Modifier.height(Spacing.md))
-
-            // Technologies
-            FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(Spacing.xs),
-                verticalArrangement = Arrangement.spacedBy(Spacing.xs)
-            ) {
-                experience.technologies.forEach { tech ->
-                    TechChip(text = tech)
-                }
-            }
+            TimelineBody(item, bottomSpacing, Modifier.weight(1f))
         }
     }
+}
+
+@Composable
+private fun TimelineBody(item: ExperienceItem, bottomSpacing: androidx.compose.ui.unit.Dp, modifier: Modifier) {
+    val type = AppTheme.type
+    Column(
+        modifier = modifier
+            .drawBehind {
+                val railX = 1.dp.toPx()
+                drawLine(
+                    color = AppColors.Border,
+                    start = Offset(railX, 0f),
+                    end = Offset(railX, size.height),
+                    strokeWidth = 2.dp.toPx()
+                )
+                val center = Offset(railX, 14.dp.toPx())
+                drawCircle(AppColors.BackgroundBand, radius = 6.dp.toPx(), center = center)
+                drawCircle(AppColors.Accent, radius = 5.dp.toPx(), center = center, style = Stroke(2.dp.toPx()))
+            }
+            .padding(start = 32.dp, bottom = bottomSpacing)
+    ) {
+        Text(
+            text = item.role,
+            style = type.h3,
+            color = AppColors.TextPrimary,
+            modifier = Modifier.semantics { heading() }
+        )
+        Spacer(Modifier.height(4.dp))
+        Text(
+            text = buildAnnotatedString {
+                withStyle(SpanStyle(fontWeight = FontWeight.SemiBold)) { append(item.company) }
+                withStyle(SpanStyle(color = AppColors.TextMuted)) { append(" · ${item.location}") }
+            },
+            style = type.body.copy(lineHeight = type.small.lineHeight),
+            color = AppColors.TextPrimary
+        )
+        Spacer(Modifier.height(4.dp))
+        Text(item.domain, style = type.small, color = AppColors.TextMuted)
+        Spacer(Modifier.height(18.dp))
+        BulletList(
+            items = item.bulletPoints,
+            style = type.body,
+            color = AppColors.TextSecondary,
+            itemSpacing = 10.dp
+        )
+        Spacer(Modifier.height(18.dp))
+        TagList(item.technologies, outlined = true, small = true)
+    }
+}
+
+@Composable
+private fun CurrentPill() {
+    Text(
+        text = "Current",
+        style = AppTheme.type.pill,
+        color = AppColors.AccentHover,
+        modifier = Modifier
+            .clip(RoundedCornerShape(50))
+            .background(AppColors.AccentTint)
+            .padding(horizontal = 10.dp, vertical = 3.dp)
+    )
 }

@@ -1,10 +1,7 @@
 package sections
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -12,185 +9,151 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.input.pointer.PointerIcon
-import androidx.compose.ui.input.pointer.pointerHoverIcon
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import components.MetricBadge
+import components.AppButton
+import components.AppIcons
+import components.ButtonVariant
+import components.DividedFlowRow
+import components.Eyebrow
+import components.SectionContainer
+import components.hairlines
+import components.panel
 import model.PortfolioData
-import theme.BgBase
-import theme.BgSurface
-import theme.BorderActive
-import theme.BorderSubtle
-import theme.BrandPrimary
-import theme.Corners
-import theme.Spacing
-import theme.TextPrimary
-import theme.TextSecondary
+import theme.AppColors
+import theme.AppTheme
+import theme.WindowSize
+
+private const val NAME_WIDTH_EM = 9.1f
+
+@Composable
+fun HeroSection(
+    onViewProjects: () -> Unit,
+    onDownloadResume: () -> Unit,
+    onContact: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val windowSize = AppTheme.windowSize
+    val (top, bottom) = when (windowSize) {
+        WindowSize.Expanded -> 104.dp to 96.dp
+        WindowSize.Medium -> 80.dp to 72.dp
+        WindowSize.Compact -> 56.dp to 56.dp
+    }
+    SectionContainer(modifier = modifier, topPadding = top, bottomPadding = bottom) {
+        if (windowSize == WindowSize.Expanded) {
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(56.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                HeroIntro(onViewProjects, onDownloadResume, onContact, Modifier.weight(1f))
+                AtAGlancePanel(Modifier.width(400.dp))
+            }
+        } else {
+            HeroIntro(onViewProjects, onDownloadResume, onContact, Modifier.fillMaxWidth())
+            Spacer(Modifier.height(if (windowSize == WindowSize.Compact) 40.dp else 48.dp))
+            AtAGlancePanel(Modifier.fillMaxWidth().widthIn(max = 560.dp))
+        }
+    }
+}
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun HeroSection(
-    onNavigateToSection: (String) -> Unit,
+private fun HeroIntro(
+    onViewProjects: () -> Unit,
     onDownloadResume: () -> Unit,
-    modifier: Modifier = Modifier,
-    isCompact: Boolean = false
+    onContact: () -> Unit,
+    modifier: Modifier = Modifier
 ) {
-    Column(
-        modifier = modifier
-            .fillMaxWidth()
-            .padding(vertical = if (isCompact) Spacing.xl else Spacing.xxl)
-    ) {
-        // Location & Availability Pill
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier
-                .clip(RoundedCornerShape(Corners.badge))
-                .background(BgSurface)
-                .border(1.dp, BorderSubtle, RoundedCornerShape(Corners.badge))
-                .padding(horizontal = Spacing.sm, vertical = Spacing.xxs)
-        ) {
+    val type = AppTheme.type
+    Column(modifier = modifier) {
+        BoxWithConstraints(Modifier.fillMaxWidth()) {
+            // Keep the name on one line: Inter Bold at -3% tracking is about 8.8 em wide.
+            val fittedSize = minOf(type.display.fontSize.value, maxWidth.value / NAME_WIDTH_EM)
             Text(
-                text = "📍 Riyadh, Saudi Arabia • Available for Systems & Android Roles",
-                color = BrandPrimary,
-                fontSize = 12.sp,
-                fontWeight = FontWeight.Medium,
-                fontFamily = FontFamily.Monospace
+                text = PortfolioData.name,
+                style = type.display.copy(fontSize = fittedSize.sp),
+                color = AppColors.TextPrimary,
+                modifier = Modifier.semantics { heading() }
             )
         }
-
-        Spacer(modifier = Modifier.height(Spacing.lg))
-
-        // Name
-        Text(
-            text = "Pranith Raja Moses",
-            color = TextPrimary,
-            fontSize = if (isCompact) 32.sp else 44.sp,
-            fontWeight = FontWeight.Bold,
-            lineHeight = if (isCompact) 38.sp else 50.sp,
-            modifier = Modifier.semantics { heading() }
+        Spacer(Modifier.height(20.dp))
+        DividedFlowRow(
+            items = PortfolioData.titleParts,
+            style = type.heroTitle,
+            color = AppColors.TextPrimary
         )
-
-        Spacer(modifier = Modifier.height(Spacing.xs))
-
-        // Professional Title
+        Spacer(Modifier.height(24.dp))
         Text(
-            text = "Android Software Engineer | Kotlin & Java | Real-Time Systems",
-            color = BrandPrimary,
-            fontSize = if (isCompact) 18.sp else 22.sp,
-            fontWeight = FontWeight.SemiBold,
-            lineHeight = 28.sp
+            text = PortfolioData.intro,
+            style = type.lead,
+            color = AppColors.TextSecondary,
+            modifier = Modifier.widthIn(max = 620.dp)
         )
-
-        Spacer(modifier = Modifier.height(Spacing.md))
-
-        // Narrative Pitch
-        Text(
-            text = "Engineering high-reliability native Android applications, sub-100ms UDP socket telemetry, and mission-critical hardware interfaces for defense flight line operations at AVC Defense. Specializing in modern Jetpack Compose UI, modular Clean Architecture, Coroutines/StateFlow state management, and robust low-latency systems.",
-            color = TextSecondary,
-            fontSize = 16.sp,
-            lineHeight = 26.sp,
-            modifier = Modifier.fillMaxWidth(if (isCompact) 1f else 0.85f)
-        )
-
-        Spacer(modifier = Modifier.height(Spacing.xl))
-
-        // CTA Buttons (>= 48dp touch height)
-        FlowRow(
-            horizontalArrangement = Arrangement.spacedBy(Spacing.md),
-            verticalArrangement = Arrangement.spacedBy(Spacing.sm)
+        Spacer(Modifier.height(20.dp))
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            // View Projects
-            Box(
-                contentAlignment = Alignment.Center,
-                modifier = Modifier
-                    .heightIn(min = 48.dp)
-                    .clip(RoundedCornerShape(Corners.button))
-                    .background(BrandPrimary)
-                    .pointerHoverIcon(PointerIcon.Hand)
-                    .clickable(
-                        role = Role.Button,
-                        onClickLabel = "Scroll to Featured Projects"
-                    ) { onNavigateToSection("projects") }
-                    .padding(horizontal = Spacing.lg, vertical = Spacing.sm)
-            ) {
-                Text(
-                    text = "View Featured Projects",
-                    color = BgBase,
-                    fontSize = 14.sp,
-                    fontWeight = FontWeight.Bold
-                )
-            }
-
-            // Download Resume
-            Box(
-                contentAlignment = Alignment.Center,
-                modifier = Modifier
-                    .heightIn(min = 48.dp)
-                    .clip(RoundedCornerShape(Corners.button))
-                    .background(BgSurface)
-                    .border(1.dp, BorderActive, RoundedCornerShape(Corners.button))
-                    .pointerHoverIcon(PointerIcon.Hand)
-                    .clickable(
-                        role = Role.Button,
-                        onClickLabel = "Download Resume PDF"
-                    ) { onDownloadResume() }
-                    .padding(horizontal = Spacing.lg, vertical = Spacing.sm)
-            ) {
-                Text(
-                    text = "📄 Download Resume (PDF)",
-                    color = TextPrimary,
-                    fontSize = 14.sp,
-                    fontWeight = FontWeight.SemiBold
-                )
-            }
-
-            // Contact Me
-            Box(
-                contentAlignment = Alignment.Center,
-                modifier = Modifier
-                    .heightIn(min = 48.dp)
-                    .clip(RoundedCornerShape(Corners.button))
-                    .background(BgSurface)
-                    .border(1.dp, BorderSubtle, RoundedCornerShape(Corners.button))
-                    .pointerHoverIcon(PointerIcon.Hand)
-                    .clickable(
-                        role = Role.Button,
-                        onClickLabel = "Scroll to Contact section"
-                    ) { onNavigateToSection("contact") }
-                    .padding(horizontal = Spacing.lg, vertical = Spacing.sm)
-            ) {
-                Text(
-                    text = "Contact Me",
-                    color = TextSecondary,
-                    fontSize = 14.sp,
-                    fontWeight = FontWeight.Medium
-                )
-            }
+            Icon(AppIcons.Pin, contentDescription = null, tint = AppColors.TextMuted, modifier = Modifier.size(18.dp))
+            Text(PortfolioData.location, style = type.bodySmall, color = AppColors.TextSecondary)
         }
-
-        Spacer(modifier = Modifier.height(Spacing.xxl))
-
-        // Verified Metrics Grid
+        Spacer(Modifier.height(36.dp))
         FlowRow(
-            horizontalArrangement = Arrangement.spacedBy(Spacing.md),
-            verticalArrangement = Arrangement.spacedBy(Spacing.md)
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            PortfolioData.metrics.forEach { metric ->
-                MetricBadge(data = metric)
+            AppButton(text = "View my projects", onClick = onViewProjects)
+            AppButton(
+                text = "Download resume",
+                onClick = onDownloadResume,
+                variant = ButtonVariant.Secondary,
+                leadingIcon = AppIcons.Download,
+                onClickLabel = "Download resume (PDF)"
+            )
+            AppButton(
+                text = "Get in touch",
+                onClick = onContact,
+                variant = ButtonVariant.Text,
+                trailingIcon = AppIcons.ArrowRight,
+                onClickLabel = "Go to the contact section"
+            )
+        }
+    }
+}
+
+@Composable
+private fun AtAGlancePanel(modifier: Modifier = Modifier) {
+    val type = AppTheme.type
+    val items = PortfolioData.glance
+    Column(modifier = modifier.panel(AppColors.BackgroundBand).padding(28.dp)) {
+        Eyebrow("At a glance", color = AppColors.TextMuted, style = type.overline)
+        Spacer(Modifier.height(8.dp))
+        items.forEachIndexed { index, item ->
+            val isLast = index == items.lastIndex
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .hairlines(bottom = !isLast)
+                    .padding(top = 16.dp, bottom = if (isLast) 0.dp else 16.dp)
+            ) {
+                Text(item.label, style = type.label, color = AppColors.TextMuted)
+                Spacer(Modifier.height(4.dp))
+                Text(item.value, style = type.strong, color = AppColors.TextPrimary)
+                if (item.detail != null) {
+                    Spacer(Modifier.height(2.dp))
+                    Text(item.detail, style = type.small, color = AppColors.TextSecondary)
+                }
             }
         }
     }

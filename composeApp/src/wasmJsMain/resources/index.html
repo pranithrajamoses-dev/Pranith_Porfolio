@@ -10,7 +10,7 @@
     <meta name="keywords" content="Pranith Raja Moses, Android Software Engineer, Kotlin, Java, Jetpack Compose, Kotlin Multiplatform, Compose Multiplatform, Real-Time Systems, UDP, Telemetry, Riyadh">
     <meta name="author" content="Pranith Raja Moses">
     <meta name="robots" content="index, follow">
-    <meta name="theme-color" content="#0A0E17">
+    <meta name="theme-color" content="#FFFFFF">
     <link rel="canonical" href="https://pranithrajamoses-dev.github.io/Pranith_Porfolio/">
     <link rel="icon" type="image/svg+xml" href="./favicon.svg">
 
@@ -68,9 +68,10 @@
             width: 100%;
             height: 100%;
             overflow: hidden;
-            background-color: #0A0E17;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-            color: #F8FAFC;
+            background-color: #FFFFFF;
+            font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            color: #111827;
+            -webkit-font-smoothing: antialiased;
         }
         #ComposeTarget {
             width: 100%;
@@ -87,7 +88,7 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background-color: #0A0E17;
+            background-color: #FFFFFF;
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -96,25 +97,24 @@
             transition: opacity 0.35s ease-out;
         }
         .monogram-badge {
-            width: 56px;
-            height: 56px;
-            border-radius: 14px;
-            border: 2px solid #06B6D4;
+            width: 48px;
+            height: 48px;
+            border-radius: 10px;
+            background: #111827;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-family: ui-monospace, "JetBrains Mono", monospace;
-            font-size: 20px;
+            font-size: 15px;
             font-weight: 700;
-            color: #06B6D4;
+            letter-spacing: 0.06em;
+            color: #FFFFFF;
             margin-bottom: 24px;
-            box-shadow: 0 0 20px rgba(6, 182, 212, 0.25);
         }
         .spinner {
-            width: 38px;
-            height: 38px;
-            border: 3px solid rgba(6, 182, 212, 0.15);
-            border-top-color: #06B6D4;
+            width: 28px;
+            height: 28px;
+            border: 2px solid #E5E7EB;
+            border-top-color: #0369A1;
             border-radius: 50%;
             animation: spin 0.9s linear infinite;
             margin-bottom: 16px;
@@ -122,56 +122,80 @@
         @keyframes spin {
             to { transform: rotate(360deg); }
         }
+        @media (prefers-reduced-motion: reduce) {
+            .spinner { animation-duration: 3s; }
+        }
         .loading-title {
             font-size: 15px;
             font-weight: 600;
-            color: #F8FAFC;
-            letter-spacing: 0.5px;
+            color: #111827;
         }
         .loading-subtitle {
-            font-size: 12px;
-            color: #94A3B8;
+            font-size: 13px;
+            color: #6B7280;
             margin-top: 6px;
-            font-family: ui-monospace, "JetBrains Mono", monospace;
         }
         #wasmgc-fallback {
             display: none;
-            max-width: 720px;
+            max-width: 760px;
             margin: 32px auto;
-            padding: 32px;
-            background: #111827;
-            border: 1px solid #1E293B;
-            border-radius: 16px;
+            padding: 32px 24px;
             text-align: left;
-            line-height: 1.6;
+            line-height: 1.65;
         }
         #wasmgc-fallback h1 {
-            color: #F8FAFC;
-            font-size: 26px;
-            margin-bottom: 6px;
+            color: #111827;
+            font-size: 32px;
+            line-height: 1.15;
+            letter-spacing: -0.02em;
+            margin-bottom: 8px;
         }
         #wasmgc-fallback h2 {
-            color: #06B6D4;
-            font-size: 16px;
-            margin: 18px 0 8px 0;
+            color: #0369A1;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin: 28px 0 8px 0;
         }
         #wasmgc-fallback p, #wasmgc-fallback li {
-            color: #CBD5E1;
-            font-size: 14px;
+            color: #4B5563;
+            font-size: 16px;
+        }
+        #wasmgc-fallback strong {
+            color: #111827;
         }
         #wasmgc-fallback ul {
             padding-left: 20px;
             margin-bottom: 12px;
         }
+        #wasmgc-fallback a {
+            color: #0369A1;
+        }
+        .fallback-notice {
+            margin-top: 16px;
+            padding: 12px 16px;
+            background: #F8FAFC;
+            border: 1px solid #E5E7EB;
+            border-radius: 8px;
+            font-size: 14px !important;
+        }
         .fallback-btn {
-            display: inline-block;
-            background: #06B6D4;
-            color: #0A0E17;
+            display: inline-flex;
+            align-items: center;
+            min-height: 44px;
+            background: #0369A1;
+            color: #FFFFFF !important;
             font-weight: 600;
-            padding: 10px 18px;
+            padding: 0 18px;
             border-radius: 8px;
             text-decoration: none;
             margin: 6px 8px 6px 0;
+        }
+        .fallback-btn.secondary {
+            background: #FFFFFF;
+            color: #111827 !important;
+            border: 1px solid #D1D5DB;
         }
         .sr-only {
             position: absolute;
@@ -188,10 +212,10 @@
 </head>
 <body>
     <div id="loading-screen" role="status" aria-live="polite">
-        <div class="monogram-badge">PRM</div>
-        <div class="spinner"></div>
+        <div class="monogram-badge" aria-hidden="true">PRM</div>
+        <div class="spinner" aria-hidden="true"></div>
         <div class="loading-title">Pranith Raja Moses</div>
-        <div class="loading-subtitle">Initializing WebAssembly Portfolio...</div>
+        <div class="loading-subtitle">Loading portfolio…</div>
     </div>
 
     <canvas id="ComposeTarget" aria-label="Pranith Raja Moses Portfolio Application"></canvas>
@@ -200,57 +224,90 @@
     <main id="semantic-outline" class="sr-only">
         <h1>Pranith Raja Moses</h1>
         <p>Android Software Engineer | Kotlin &amp; Java | Real-Time Systems — Riyadh, Saudi Arabia</p>
-        <p>Engineering high-reliability native Android applications, sub-100ms UDP socket telemetry, and mission-critical hardware interfaces for defense flight line operations at AVC Defense.</p>
+        <p>Software engineer with experience developing Android applications, real-time communication systems, and enterprise software solutions. Focused on Kotlin, Java, system integration, and reliable application development.</p>
+        <section aria-label="About">
+            <h2>About</h2>
+            <p>I'm an Android software engineer based in Riyadh, Saudi Arabia, with experience across defense and enterprise software. At AVC Defense I build Android applications for real-time aircraft arresting systems: UDP communication, live video and NVR integration, and diagnostic tools that run over fiber and RF links.</p>
+            <p>Before that, at Ascending Software in India, I developed enterprise Android applications, including the Herdex livestock management platform, which I built from conception to deployment, and an enterprise HR management system.</p>
+            <p>My work centres on Kotlin and Java, MVVM and Clean Architecture, Coroutines and Flow, and software that integrates closely with hardware and networks.</p>
+        </section>
         <section aria-label="Skills">
-            <h2>Technical Competencies</h2>
-            <p>Kotlin, Java, C#, Python, SQL, C++, Android SDK, Jetpack Compose, Clean Architecture, MVVM, Kotlin Coroutines, StateFlow, WorkManager, RESTful APIs, Retrofit, OkHttp, TCP/IP, UDP Sockets, Live Video Streaming, NVR Integration, Room Database, SQLite, JUnit, Espresso, Mockito, Git, Gradle, GitHub Actions, Qt Creator.</p>
+            <h2>Technical Skills</h2>
+            <ul>
+                <li>Programming languages: Kotlin, Java, C++, C#, Python, SQL</li>
+                <li>Android development: Android SDK, Jetpack Compose, Android Jetpack, ViewModel, Lifecycle, Navigation, WorkManager, Foreground Services, Coroutines, Flow / StateFlow, LiveData, Multithreading, XML Layouts, Material Design</li>
+                <li>Architecture and design: Clean Architecture, MVVM, Repository Pattern, Layered Architecture, Modular Architecture, Event-Driven Architecture</li>
+                <li>Networking and communication: UDP, TCP/IP, Socket Programming, Ethernet, HTTP/HTTPS, Client-Server Architecture, Real-Time Data Processing, Live Video Streaming, NVR Integration</li>
+                <li>Backend and APIs: RESTful APIs, Retrofit, OkHttp, JSON, Firebase Authentication, Cloud Firestore, Flask, AWS (basics)</li>
+                <li>Databases: Room, SQLite, MySQL, PostgreSQL, Microsoft SQL Server, Azure SQL</li>
+                <li>Testing: JUnit, Espresso, Mockito, Unit Testing, UI Testing, Test-Driven Development</li>
+                <li>Development tools: Android Studio, Git, GitHub, Bitbucket, Gradle, GitHub Actions, Jenkins, Qt Creator, Visual Studio, VS Code</li>
+            </ul>
         </section>
         <section aria-label="Experience">
             <h2>Professional Experience</h2>
             <ul>
-                <li>Software Engineer at AVC Defense (Dec 2024 – Present, Riyadh, Saudi Arabia): Android operational interface and sub-100ms UDP telemetry for RSAF BAK-14/BAK-15 runway arresting gear systems, live video streaming, NVR capture, and fiber/RF workshop diagnostics.</li>
-                <li>Mobile App Developer / Android Developer at Ascending Software (Apr 2022 – Nov 2024, Tamil Nadu, India): Herdex livestock management platform with RFID hardware integration, enterprise HRMS modules, Jetpack Compose, Coroutines, and Room database persistence.</li>
+                <li>Software Engineer, AVC Defense — Riyadh, Saudi Arabia (December 2024 – Present): Android operator interface and sub-100 ms UDP telemetry for runway aircraft arresting systems, live video streaming and NVR capture, and a fiber/RF workshop diagnostics suite.</li>
+                <li>Android Developer, Ascending Software — Tamil Nadu, India (April 2022 – November 2024): Herdex livestock management platform with RFID hardware integration, enterprise HRMS modules, Jetpack Compose, Coroutines and Room persistence.</li>
             </ul>
         </section>
         <section aria-label="Projects">
-            <h2>Featured Projects</h2>
+            <h2>Selected Projects</h2>
             <ul>
-                <li>RSAF – Arresting Gear Tower Control System (Android, Kotlin, UDP, NVR Streaming)</li>
-                <li>RSAF – Arresting Gear Workshop Monitoring System (Android, Kotlin, Fiber &amp; RF Links, Diagnostics)</li>
+                <li>Aircraft Arresting System – Tower Control (Android, Kotlin, UDP, live video / NVR)</li>
+                <li>Aircraft Arresting System – Workshop Monitoring (Android, Kotlin, fiber &amp; RF links, diagnostics)</li>
                 <li>Herdex – Livestock Management Platform (Android, Kotlin, RFID, Room, WorkManager)</li>
-                <li>Enterprise HRMS Software (Android, Kotlin, Clean Architecture, MVVM, Retrofit)</li>
-                <li>RAST-Cougar – RAST BDS Control Software (C++, Qt Creator, UDP Sockets)</li>
+                <li>Enterprise HRMS (Android, Kotlin, Clean Architecture, MVVM, Retrofit)</li>
+                <li>RAST-Cougar – RAST BDS Control Software (C++, Qt Creator, UDP sockets)</li>
             </ul>
         </section>
         <section aria-label="Education">
             <h2>Education</h2>
-            <p>Bachelor of Engineering in Electronics and Communication Engineering — Anna University – SCAD CET (2018 – 2022) | 79.50%</p>
+            <p>Bachelor of Engineering — Electronics and Communication Engineering, Anna University – SCAD College of Engineering and Technology (2018 – 2022), 79.50%</p>
         </section>
-        <section aria-label="Resume and Contact">
-            <h2>Resume &amp; Contact</h2>
-            <a href="./Pranith-Android-Engineer-Resume.pdf">Download Resume (PDF)</a>
-            <a href="mailto:pranithrajamoses@gmail.com">Email: pranithrajamoses@gmail.com</a>
-            <a href="https://github.com/pranithrajamoses-dev">GitHub: github.com/pranithrajamoses-dev</a>
+        <section aria-label="Resume">
+            <h2>Resume</h2>
+            <a href="./Pranith-Android-Engineer-Resume.pdf" download>Download resume (PDF)</a>
+        </section>
+        <section aria-label="Contact">
+            <h2>Contact</h2>
+            <ul>
+                <li><a href="mailto:pranithrajamoses@gmail.com">Email: pranithrajamoses@gmail.com</a></li>
+                <li>Saudi Arabia: <a href="tel:+966502787720">+966 50 278 7720</a> (<a href="https://wa.me/966502787720">WhatsApp</a>)</li>
+                <li>India: <a href="tel:+919344306632">+91 93443 06632</a> (<a href="https://wa.me/919344306632">WhatsApp</a>)</li>
+                <li><a href="https://github.com/pranithrajamoses-dev">GitHub: github.com/pranithrajamoses-dev</a></li>
+            </ul>
         </section>
     </main>
 
     <!-- Non-WasmGC Browser Fallback -->
     <div id="wasmgc-fallback">
         <h1>Pranith Raja Moses</h1>
-        <p><strong>Android Software Engineer | Kotlin &amp; Java | Real-Time Systems</strong> • Riyadh, Saudi Arabia</p>
-        <p>Your browser does not currently support WebAssembly Garbage Collection (WasmGC), which powers the interactive Compose Multiplatform view. Below is the verified profile summary and direct links.</p>
-        <h2>Experience &amp; Featured Projects</h2>
+        <p><strong>Android Software Engineer | Kotlin &amp; Java | Real-Time Systems</strong> · Riyadh, Saudi Arabia</p>
+        <p class="fallback-notice">Your browser does not support WebAssembly Garbage Collection (WasmGC), which powers the interactive version of this site. A summary of the profile and direct contact links are below.</p>
+        <h2>Experience</h2>
         <ul>
-            <li><strong>AVC Defense (Dec 2024 – Present)</strong>: Software Engineer — RSAF runway arresting gear control &amp; workshop diagnostics (Kotlin, Android SDK, sub-100ms UDP telemetry, NVR live streaming, Fiber &amp; RF links).</li>
-            <li><strong>Ascending Software (Apr 2022 – Nov 2024)</strong>: Android Developer — Herdex RFID livestock platform &amp; Enterprise HRMS (Kotlin, Jetpack Compose, Clean Architecture, Room, WorkManager).</li>
-            <li><strong>RAST-Cougar (Desktop)</strong>: C++ / Qt Creator multimedia &amp; UDP hardware control software.</li>
+            <li><strong>Software Engineer, AVC Defense</strong> (December 2024 – Present): Android applications for runway aircraft arresting systems — sub-100 ms UDP telemetry, live video / NVR integration, and fiber &amp; RF workshop diagnostics.</li>
+            <li><strong>Android Developer, Ascending Software</strong> (April 2022 – November 2024): Herdex RFID livestock management platform and enterprise HRMS (Kotlin, Jetpack Compose, Clean Architecture, Room, WorkManager).</li>
+        </ul>
+        <h2>Selected projects</h2>
+        <ul>
+            <li>Aircraft Arresting System – Tower Control and Workshop Monitoring (Android, Kotlin, UDP)</li>
+            <li>Herdex – Livestock Management Platform and Enterprise HRMS (Android, Kotlin)</li>
+            <li>RAST-Cougar – RAST BDS Control Software (C++ / Qt, UDP)</li>
         </ul>
         <h2>Education</h2>
-        <p>B.E. in Electronics and Communication Engineering, Anna University – SCAD CET (2018 – 2022 | 79.50%)</p>
+        <p>Bachelor of Engineering — Electronics and Communication Engineering, Anna University – SCAD College of Engineering and Technology (2018 – 2022), 79.50%</p>
+        <h2>Contact</h2>
+        <ul>
+            <li>Email: <a href="mailto:pranithrajamoses@gmail.com">pranithrajamoses@gmail.com</a></li>
+            <li>Saudi Arabia: <a href="tel:+966502787720">+966 50 278 7720</a> · <a href="https://wa.me/966502787720" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+            <li>India: <a href="tel:+919344306632">+91 93443 06632</a> · <a href="https://wa.me/919344306632" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+        </ul>
         <div style="margin-top: 20px;">
-            <a class="fallback-btn" href="./Pranith-Android-Engineer-Resume.pdf" target="_blank" rel="noopener noreferrer">Download Resume (PDF)</a>
-            <a class="fallback-btn" style="background:#1E293B;color:#F8FAFC;" href="https://github.com/pranithrajamoses-dev" target="_blank" rel="noopener noreferrer">GitHub Profile</a>
-            <a class="fallback-btn" style="background:#1E293B;color:#F8FAFC;" href="mailto:pranithrajamoses@gmail.com">Contact Email</a>
+            <a class="fallback-btn" href="./Pranith-Android-Engineer-Resume.pdf" download>Download resume (PDF)</a>
+            <a class="fallback-btn secondary" href="https://github.com/pranithrajamoses-dev" target="_blank" rel="noopener noreferrer">GitHub profile</a>
+            <a class="fallback-btn secondary" href="mailto:pranithrajamoses@gmail.com">Send email</a>
         </div>
     </div>
 

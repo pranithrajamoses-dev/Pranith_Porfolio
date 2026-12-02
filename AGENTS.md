@@ -40,3 +40,4 @@ The project is **COMPLETED — PRODUCTION DEPLOYED AND HANDED OVER**. Any future
 - **Toolchain**: Kotlin 2.1.0, Compose Multiplatform 1.7.1, Gradle 8.11.1 wrapper, JDK 21 (JDK 25 is not supported by Kotlin 2.1.0).
 - **Deployment**: every push to `main` deploys to https://pranithrajamoses-dev.github.io/Pranith_Porfolio/ through `.github/workflows/deploy.yml`.
 - **Key docs**: `README.md`, `docs/PROJECT_HANDOVER.md`, `docs/LOCAL_DEVELOPMENT.md`, `docs/DEPLOYMENT_GUIDE.md`.
+- **Current design (2026-12-02)**: the v2 redesign in `docs/design/DESIGN_SPECIFICATION_V2.md` (light theme, bundled Inter font) was approved by the User and replaces the v1 dark design. The site describes defense work generically as "aircraft arresting systems" and does not name the customer or the equipment designations. The User authorized publishing the phone numbers and WhatsApp links.

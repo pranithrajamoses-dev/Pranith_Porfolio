@@ -34,13 +34,14 @@ A single-page personal portfolio for an Android Software Engineer, written entir
 ├── composeApp/
 │   ├── build.gradle.kts             # wasmJs target configuration
 │   └── src/
+│       ├── commonMain/composeResources/  # Inter font files (Latin subset) and OFL licence
 │       ├── commonMain/kotlin/
 │       │   ├── App.kt               # Root composable and page layout
-│       │   ├── components/          # Navbar, badges
+│       │   ├── components/          # Navbar, buttons, icons, tags, section scaffolding
 │       │   ├── model/               # Portfolio content and data models
-│       │   ├── sections/            # Hero, Experience, Projects, Skills, ResumeContact, Footer
-│       │   ├── theme/               # Colors, spacing, theme
-│       │   └── util/Platform.kt     # expect declarations (open URL, first-frame hook)
+│       │   ├── sections/            # Hero, About, Skills, Experience, Projects, Education, Resume, Contact, Footer
+│       │   ├── theme/               # Colours, Inter type scale, spacing, breakpoints
+│       │   └── util/Platform.kt     # expect declarations (links, download, clipboard, year, reduced motion, first frame)
 │       ├── commonTest/kotlin/       # Unit tests for portfolio data
 │       └── wasmJsMain/
 │           ├── kotlin/              # main() entry point and browser actuals
